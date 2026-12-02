@@ -6,10 +6,8 @@ RUN apt-get update \
     && docker-php-ext-install zip pdo_mysql \
     && rm -rf /var/lib/apt/lists/*
 
-# Configure Apache document root and enable rewrite module
-RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
-    && sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf \
-    && a2enmod rewrite
+# Enable Apache rewrite module
+RUN a2enmod rewrite
 
 # Configure uploads directory with proper permissions
 RUN printf 'Alias /uploads /var/www/html/uploads\n<Directory /var/www/html/uploads>\n    Options -Indexes\n    AllowOverride All\n    Require all granted\n</Directory>\n' > /etc/apache2/conf-available/lms-uploads.conf \
